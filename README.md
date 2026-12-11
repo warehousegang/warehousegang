@@ -8,18 +8,6 @@ I'm Head of Applied AI at **Snap eHealth**, following four years building its AI
 
 My work spans **Python, scikit-learn, TypeScript, Go, APIs, distributed systems, AWS (Bedrock, ECS Fargate, Terraform), and previously Kubernetes**. I'm especially interested in combining traditional predictive ML with LLM-powered agents so each component does the work it is best suited to do.
 
-## BusyNow
-
-<a href="https://busynow.app/">
-  <img src="assets/busynow-logo-panel.svg" alt="BusyNow" width="520">
-</a>
-
-**Founder of BusyNow, helping people see what’s busy nearby before heading out.**
-
-It helps reduce the guesswork of choosing a place, while clearly showing when crowd information is recent, historical, or unavailable.
-
-[Visit BusyNow](https://busynow.app/) · [About my work on BusyNow](https://thomashoward.dev/projects/busynow/)
-
 ## Applied AI engineering
 
 ### Agentic systems and LLM applications
@@ -28,14 +16,14 @@ At Snap, I lead **Sally**, an LLM-powered healthcare voice agent grounded in liv
 
 I also built **retrieval-augmented generation (RAG)** into Snap's **Health Risk Assessment (HRA)** and **Personalized Prevention Plan (PPPS)** workflows, grounding generated risk assessments and prevention recommendations in retrieved patient data and supporting evidence, with traceable sources.
 
-At Snap, I also architected **Symphony**, a governed system coordinating **10 specialized engineering agents** across implementation, testing, review, debugging, and remediation. It uses isolated execution, signed leases, tool permissions, cost accounting, and audit trails; **humans approve every merge and deploy**.
+At Snap, I also built the **software factory**: a 14-step, risk-tiered build process where **50 to 100 Claude agents** work through **75+ Linear tickets a night**. Every change gets the amount of process its risk calls for. Small fixes ship on passing tests and AI review; features and anything that touches patients need a person to approve them.
 
 Key design concerns include:
 
 - **Orchestration and tool use:** agent handoffs, scoped permissions, isolated execution, and controlled access to external systems.
 - **State and reliability:** durable execution, cancellation, recovery paths, and bounded autonomous behavior.
 - **Evaluation:** structured evidence, scenario tests, deterministic verification gates, and traceable results.
-- **Safety and governance:** cost limits, auditability, human approval, and explicit authority over code merges and production changes.
+- **Safety and governance:** cost limits, auditability, risk-tiered human approval, and explicit authority over production changes.
 
 ### Predictive machine learning
 
@@ -47,8 +35,6 @@ At Snap, I designed and implemented **Referral Intelligence**, a standalone **Py
 - Validation on synthetic evaluation scenarios before real-world data.
 
 **Status:** the core service and its evaluation framework are implemented; production integration and validation against real-world claims data are underway.
-
-At BusyNow, I'm developing predictive ML to **estimate venue busyness**, so people can decide where and when to go. It is in active development and not yet serving predictions in production.
 
 I'm also interested in how predictive models become **tools within agentic workflows**: a trained model computes a probability, an agent retrieves context and coordinates tools, and deterministic policies govern what can happen next.
 
@@ -64,9 +50,8 @@ My MLOps and LLMOps practice centers on eval-gated releases, reproducible model 
 
 | System | Engineering focus |
 | --- | --- |
-| **[BusyNow](https://busynow.app/)** | Software product that helps people choose nearby coffee shops, restaurants, and bars by comparing crowd information, opening hours, and distance. Busyness prediction and the Concierge voice agent are in development. |
 | **Sally — Conversational Healthcare AI** | LLM orchestration, real-time voice, tool execution, structured extraction, consent, evaluation, and reliability. |
-| **Symphony — Autonomous Engineering** | Multi-agent orchestration, isolated workers, execution boundaries, verification, cost controls, and human authorization. |
+| **Software factory** | 14-step, risk-tiered agent build process: spec contracts, isolated execution, CI gates, feature flags, and human approval where the risk calls for it. |
 | **RAG for HRA & PPPS** | Retrieval-augmented generation that grounds clinical risk assessments and prevention plans in retrieved patient data and evidence, with traceable sources. |
 | **Referral Intelligence** | Explainable Python and scikit-learn provider ranking with confidence scoring, abstention, and deterministic safeguards for healthcare referral workflows. |
 | **AI Test Intelligence** | AI-generated test requirements and API tests, defect analysis, targeted retests, and evidence-driven quality engineering. |

@@ -1,84 +1,52 @@
 # Thomas Howard
 
-**Head of Applied AI · Agentic & Voice AI · RAG · Predictive ML · AI Evaluation & Safety**
+**Head of Applied AI at Snap eHealth. I build AI agents, and the controls that make them safe to put to work.**
 
-I build **production LLM agents and the controls that make them safe to ship**, with a focus on healthcare voice AI, agentic systems, retrieval-augmented generation (RAG), explainable predictive ML, and evaluation.
+At Snap I build healthcare voice agents, retrieval systems and predictive models, and I own the strategy, architecture and delivery behind them. On my own time I build in public. Everything in the first section below has its code open.
 
-I'm Head of Applied AI at **Snap eHealth**, following four years building its AI platform. I own Applied AI strategy, product architecture, and engineering delivery, and stay hands-on in **Python, TypeScript, APIs, and healthcare integrations**.
+[Website](https://thomashoward.dev/) · [LinkedIn](https://www.linkedin.com/in/thomashow/) · [Résumé](https://thomashoward.dev/resume/)
 
-My work spans **Python, scikit-learn, TypeScript, Go, APIs, distributed systems, AWS (Bedrock, ECS Fargate, Terraform), and previously Kubernetes**. I'm especially interested in combining traditional predictive ML with LLM-powered agents so each component does the work it is best suited to do.
+## Built in public
 
-## Applied AI engineering
+### [Switchyard](https://github.com/warehousegang/agent-platform): one platform for running AI agents inside many companies
 
-### Agentic systems and LLM applications
+The model proposes and code decides. Each company's data is kept apart by Postgres row-level security, every tool call gets a policy decision outside the model, every action lands in an append-only audit log, and budgets stop runaway runs. CI breaks each of the platform's ten guarantees on purpose and checks that a named test catches it.
 
-At Snap, I lead **Sally**, an LLM-powered healthcare voice agent grounded in live practice-management and EHR data through structured tool calls, supporting real-time browser and phone conversation, interruption handling, tool execution, background analysis, and structured visit-brief extraction. I designed the boundaries between model behavior and **deterministic consent, identity verification, authorization, and tool access**, and built scenario-based evaluation harnesses covering conversational behavior, structured outputs, safety rules, and failure handling.
+It runs on AWS with Claude on Bedrock, a queue with a separate worker, Okta and passkey sign-in, and documents arriving by email.
 
-I also built **retrieval-augmented generation (RAG)** into Snap's **Health Risk Assessment (HRA)** and **Personalized Prevention Plan (PPPS)** workflows, grounding generated risk assessments and prevention recommendations in retrieved patient data and supporting evidence, with traceable sources.
+**[Take the tour](https://thomashoward.dev/projects/switchyard/)** · [Code](https://github.com/warehousegang/agent-platform) · [Design decisions](https://github.com/warehousegang/agent-platform/tree/main/docs/adr)
 
-At Snap, I also built the **software factory**: a 14-step, risk-tiered build process where **50 to 100 Claude agents** work through **75+ Linear tickets a night**. Every change gets the amount of process its risk calls for. Small fixes ship on passing tests and AI review; features and anything that touches patients need a person to approve them.
+### [Ask the 10-Ks](https://github.com/warehousegang/sec-10k-rag): cited answers from 150 SEC annual reports
 
-Key design concerns include:
+Ask by typing or out loud. Answers cite exact quotes from the filings, and it declined all 32 of the unanswerable questions I tested it on. Search filters and reranking raised recall@10 from 0.55 to 0.75 on the main question set. The README also covers the smaller gain on held-out questions and the ideas that didn't work.
 
-- **Orchestration and tool use:** agent handoffs, scoped permissions, isolated execution, and controlled access to external systems.
-- **State and reliability:** durable execution, cancellation, recovery paths, and bounded autonomous behavior.
-- **Evaluation:** structured evidence, scenario tests, deterministic verification gates, and traceable results.
-- **Safety and governance:** cost limits, auditability, risk-tiered human approval, and explicit authority over production changes.
+**[Ask a question](https://sec-10k-rag-production.up.railway.app)** · [Code and results](https://github.com/warehousegang/sec-10k-rag) · [How I built it](https://thomashoward.dev/projects/sec-10k-rag/)
 
-### Predictive machine learning
+### [Agent swarm](https://github.com/warehousegang/factory-dashboard): Claude agents that build software overnight
 
-At Snap, I designed and implemented **Referral Intelligence**, a standalone **Python and scikit-learn** ranking service that recommends physicians for patient referrals. It combines clinical quality, outcomes, eligibility, availability, and proximity, and is built to be explainable rather than a black box:
+Agents pick up Linear tickets, write the code and open pull requests. CI and an AI reviewer check each one, and changes to protected files always wait for me. The swarm builds its own public dashboard, plus a mini-golf game.
 
-- Evidence normalization and missing-data handling across provider sources.
-- **Confidence scoring** and plain-language explanations for every recommendation.
-- **Abstention** when the available evidence does not support a reliable recommendation.
-- Validation on synthetic evaluation scenarios before real-world data.
+**[See the dashboard](https://factory-dashboard-smoky-eight.vercel.app)** · [Play the golf course](https://factory-dashboard-smoky-eight.vercel.app/golf) · [Code](https://github.com/warehousegang/factory-dashboard)
 
-**Status:** the core service and its evaluation framework are implemented; production integration and validation against real-world claims data are underway.
+### [Who Will Buy?](https://github.com/warehousegang/who-will-buy): a machine learning case study on 64,000 customers
 
-I'm also interested in how predictive models become **tools within agentic workflows**: a trained model computes a probability, an agent retrieves context and coordinates tools, and deterministic policies govern what can happen next.
+Who visits the site after a marketing email, and did the email cause it? It covers baselines, three model families, a leakage trap, calibration and uncertainty, then checks a causal estimate against a randomized test. Logistic regression won, because the more complex models weren't enough better to justify themselves. My agent swarm wrote the code.
 
-### AI evaluation and engineering intelligence
+**[Read the case study](https://warehousegang.github.io/who-will-buy/)** · [Code](https://github.com/warehousegang/who-will-buy)
 
-I have led AI-assisted engineering and reliability work including **Amazon Bedrock LLM evaluations, goldset reference datasets, guardrails**, a **180-scenario release gate for Sally run 20 times per scenario (3,600/3,600 passes)**, and an **AI-driven test-intelligence system** that turns product stories and defects into test requirements, API tests, and targeted retests.
+## Built at Snap eHealth
 
-My MLOps and LLMOps practice centers on eval-gated releases, reproducible model and ranking evaluations, synthetic test datasets, version-controlled models and services, drift controls, and cost limits. I've also worked on specialized QA and SRE agents, structured findings, deterministic triage, verification gates, and human escalation. These systems reflect an engineering principle I apply across AI products:
+This code is private, so the links go to write-ups.
 
-> **Models can propose and reason. Reliable software must still verify, constrain, observe, and account for what happens.**
+- **[Sally](https://thomashoward.dev/projects/sally/)**, a healthcare voice agent for browser and phone. It works from live practice and patient-record data, while code outside the model handles consent, identity checks and tool access. Its release gate runs 180 scenarios 20 times each, and it passed all 3,600.
+- **[The software factory](https://thomashoward.dev/projects/software-factory/)**, a 14-step build process where 50 to 100 Claude agents work through 75+ Linear tickets a night. Small fixes ship on passing tests and AI review. Features, and anything that touches patients, need a person's approval.
+- **[Referral Intelligence](https://thomashoward.dev/projects/referral-intelligence/)**, a Python and scikit-learn service that ranks specialists for patient referrals, explains each recommendation, and declines to make one when the evidence is thin. The core service is built. Production integration and validation on real claims data are underway.
+- **RAG for health risk assessments and prevention plans**, which grounds each recommendation in patient data and evidence, with traceable sources.
 
-## Selected systems and projects
+## Background
 
-| System | Engineering focus |
-| --- | --- |
-| **Sally — Conversational Healthcare AI** | LLM orchestration, real-time voice, tool execution, structured extraction, consent, evaluation, and reliability. |
-| **Software factory** | 14-step, risk-tiered agent build process: spec contracts, isolated execution, CI gates, feature flags, and human approval where the risk calls for it. |
-| **RAG for HRA & PPPS** | Retrieval-augmented generation that grounds clinical risk assessments and prevention plans in retrieved patient data and evidence, with traceable sources. |
-| **Referral Intelligence** | Explainable Python and scikit-learn provider ranking with confidence scoring, abstention, and deterministic safeguards for healthcare referral workflows. |
-| **AI Test Intelligence** | AI-generated test requirements and API tests, defect analysis, targeted retests, and evidence-driven quality engineering. |
+I spent four years building Snap's AI platform before becoming Head of Applied AI, and led delivery of four production applications in four months. Before that I led a 12-person engineering organization at FBS for seven years and cut regression cycle time by about 90%.
 
-Much of my healthcare and autonomous-engineering work is proprietary to Snap; these descriptions are architectural overviews, not links to company source code. I use independent projects to demonstrate methods and implementation decisions publicly.
+**What I work with:** Python, TypeScript, Go, Postgres and pgvector, scikit-learn, FastAPI, React, Claude, Amazon Bedrock, AWS (ECS Fargate, Terraform), GitHub Actions.
 
-## What I'm building next
-
-My public engineering work is increasingly centered on two complementary areas:
-
-1. **Predictive ML with defensible evaluation:** train/test design, interpretable baselines, model comparison, probability calibration, and trustworthy inference.
-2. **Stateful agentic applications:** graph-based workflows, tool calling, memory and context, evaluation harnesses, recovery, and human-in-the-loop controls. I'm exploring **LangChain and LangGraph** for this work, without treating framework adoption as a substitute for sound system design.
-
-The longer-term goal is to connect them: **predictive models provide evidence; agents coordinate actions; deterministic systems enforce constraints.**
-
-## Engineering background
-
-I remain a hands-on builder alongside my leadership work. At Snap, I led delivery of **four production applications in four months** across enterprise healthcare, workflow automation, and patient engagement. Previously, at FBS, I led a **12-person engineering organization for seven years** and reduced regression cycle time by **approximately 90%** through an automation-first transformation, earlier validation, and repeatable release controls.
-
-My engineering background includes distributed systems, APIs, cloud infrastructure, and production reliability. I apply that foundation to **building, evaluating, and operating AI systems**—with a particular focus on agentic applications and predictive machine learning.
-
-## Writing
-
-I write about the systems I'm building and the engineering decisions behind them: **LLM architectures, agent orchestration, AI evaluation, predictive modeling, failure modes, production safeguards, and technical leadership**.
-
-**Website:** [thomashoward.dev](https://thomashoward.dev/)
-
-## Connect
-
-[**LinkedIn**](https://www.linkedin.com/in/thomashow/) · [**GitHub**](https://github.com/warehousegang) · [**Website**](https://thomashoward.dev/) · [**Résumé**](https://thomashoward.dev/resume/)
+I write about agents, evaluation and AI security on [my blog](https://thomashoward.dev/blog/) and in shorter [field notes](https://thomashoward.dev/notes/).
